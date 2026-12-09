@@ -32,13 +32,3 @@ limits, and bounds on the response. `Pairwise.supply_zero` and `Pairwise.supply_
 give the two coordinates of equation (1). Given `hg : Pairwise.IsResponse g`,
 `hg.isSupplyFunction` proves that those quantities define a supply function.
 
-## Extending the formalization
-
-Keep general supply results such as Proposition 2.3 in `SupplyFunction`.
-The pairwise theory (§2.1) and token support (§2.2) can each import that module
-independently. Add modules for equilibrium existence (§3), uniqueness (§4),
-and the later applications as their results are formalized.
-
-Within the library, import the topic modules a proof uses. Expose each new
-topic through [the root module](Walraswap.lean), record the paper number in
-each declaration’s docstring, and add its name to the index above.
