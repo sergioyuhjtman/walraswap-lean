@@ -55,6 +55,15 @@ namespace IsSupplyFunction
 variable {n : ℕ} {φ : PriceVector n → Fin n → ℝ} {i : Fin n}
     {ψi : NonnegativePriceVector n → ℝ}
 
+/-- Walras's law for the extended trade values, including at boundary prices. -/
+theorem sum_value_eq_zero (hφ : IsSupplyFunction φ) {ψ : Fin n → NonnegativePriceVector n → ℝ}
+    (hψ : ∀ j, IsValueExtension φ j (ψ j)) (p : NonnegativePriceVector n) :
+    ∑ j, ψ j p = 0 := by
+  refine PriceVector.denseRange_toNonnegative.induction_on p ?_ ?_
+  · exact isClosed_eq (continuous_finsetSum _ (fun j _ => (hψ j).1)) continuous_const
+  · intro q
+    simpa only [fun j => (hψ j).2 q] using hφ.walras_law q
+
 /-- Proposition 2.3(a). Each extended trade value is homogeneous of degree one,
 including at boundary prices. -/
 theorem value_scale (hφ : IsSupplyFunction φ) (hψi : IsValueExtension φ i ψi)

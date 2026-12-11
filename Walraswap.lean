@@ -1,4 +1,6 @@
-import Walraswap.Pairwise
+import Walraswap.LimitOrders
+import Walraswap.ProductAMM
+import Walraswap.Support
 
 /-! # Formalized results of the Walraswap paper
 
